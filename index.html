@@ -1,0 +1,1800 @@
+```html
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#1B4965" />
+    <title>متابعتي الصحية | التغذية والمؤشر الجلايسيمي المنخفض</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              petrol: '#1B4965',
+              forest: '#2D6A4F',
+            },
+            fontFamily: {
+              sans: ['Tajawal', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        background-color: #F4F7F6;
+        color: #1e293b;
+        margin: 0;
+      }
+      .safe-bottom {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body class="bg-[#F4F7F6] text-slate-800 antialiased">
+    <!-- الشريط العلوي -->
+    <header class="sticky top-0 z-30 bg-[#1B4965] text-white shadow-sm">
+      <div class="mx-auto flex max-w-lg items-center justify-between px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15">
+            <svg class="h-5 w-5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base font-bold leading-tight">متابعتي الصحية</h1>
+            <p class="text-[11px] text-sky-100/90">تغذية متوازنة ومؤشر جلايسيمي منخفض</p>
+          </div>
+        </div>
+        <button id="btn-open-settings" type="button" aria-label="الإعدادات والنسخ الاحتياطي" class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 transition hover:bg-white/20 active:scale-95">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main id="app-content" class="mx-auto max-w-lg px-4 pt-4 pb-24"></main>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="safe-bottom fixed bottom-0 left-0 right-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-md">
+      <div id="bottom-nav" class="mx-auto grid max-w-lg grid-cols-5"></div>
+    </nav>
+
+    <!-- حاوية النوافذ المنبثقة -->
+    <div id="modal-root"></div>
+
+    <!-- رسالة الإشعارات -->
+    <div id="toast-root" class="pointer-events-none fixed bottom-20 left-4 right-4 z-50 hidden justify-center">
+      <div class="flex max-w-md items-center gap-2 rounded-2xl bg-[#1B4965] px-4 py-3 text-sm font-medium text-white shadow-lg">
+        <svg class="h-4 w-4 shrink-0 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+        <span id="toast-text"></span>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = 'low_gi_nutrition_tracker_v1';
+
+        const FOOD_CATEGORIES = [
+          'البروتينات الحيوانية',
+          'الألبان',
+          'البقوليات',
+          'النشويات والحبوب',
+          'الخضروات',
+          'الفواكه',
+          'الدهون الصحية والمكسرات',
+        ];
+
+        const ACTIVITY_LEVELS = [
+          { label: 'خامل (بدون تمرين)', value: 1.2 },
+          { label: 'خفيف (مشي أو حركة خفيفة 1-3 أيام)', value: 1.375 },
+          { label: 'متوسط (نشاط معتدل 3-5 أيام)', value: 1.55 },
+          { label: 'عالٍ (تمرين مكثف 6-7 أيام)', value: 1.725 },
+        ];
+
+        function getDefaultMeals() {
+          return [
+            {
+              id: 'meal-wake-water',
+              name: 'كوب إلى كوبين ماء فاتر',
+              timingLabel: 'عند الاستيقاظ مباشرة',
+              timingType: 'wake',
+              offsetHours: 0,
+              calories: 0,
+              protein: 0,
+              giLabel: 'GI: 0 صفر',
+              benefit: 'تنشيط الهضم وترطيب الجسم بعد ساعات النوم.',
+              notes: 'يفضل شربه قبل أي وجبة أو كافيين.',
+              completed: false,
+            },
+            {
+              id: 'meal-1',
+              name: 'الوجبة الأولى: 3 بيضات بملعقة صغيرة زيت زيتون + خضار + خبز حبوب كاملة أو زبادي يوناني خالٍ من اللاكتوز مع شوفان وبذور شيا وتوت',
+              timingLabel: 'بعد الاستيقاظ بـ 1.5 ساعة',
+              timingType: 'wake',
+              offsetHours: 1.5,
+              calories: 460,
+              protein: 34,
+              giLabel: 'GI: منخفض 15–35',
+              benefit: 'بداية مشبعة تمنع تذبذب سكر الدم وتدعم الكتلة العضلية.',
+              notes: 'ابدأ بالخضار ثم البروتين ثم النشويات.',
+              completed: false,
+            },
+            {
+              id: 'meal-caffeine',
+              name: 'موعد الكافيين الآمن: قهوة سوداء أو شاي أخضر بدون سكر + ماء',
+              timingLabel: 'بعد الاستيقاظ بـ 3 ساعات',
+              timingType: 'wake',
+              offsetHours: 3,
+              calories: 5,
+              protein: 0,
+              giLabel: 'GI: 0 صفر',
+              benefit: 'الاستفادة من اليقظة الذهنية دون التأثير على جودة النوم ليلاً.',
+              notes: 'بدون سكر أو مبيضات صناعية.',
+              completed: false,
+            },
+            {
+              id: 'main-meal',
+              name: 'الوجبة الرئيسية: إيدام بامية أو فاصوليا خضراء مطبوخ صحياً + صدر دجاج أو لحم هبر + حصة معتدلة أرز بسمتي أو برغل أو كينوا',
+              timingLabel: 'بعد الاستيقاظ بـ 6 ساعات',
+              timingType: 'wake',
+              offsetHours: 6,
+              calories: 640,
+              protein: 45,
+              giLabel: 'GI: منخفض 35–50',
+              benefit: 'توازن ممتاز بين الألياف والبروتين والكربوهيدرات بطيئة الامتصاص.',
+              notes: 'ابدأ بالإيدام والخضار، ثم البروتين، ثم النشويات.',
+              completed: false,
+              isMainMeal: true,
+            },
+            {
+              id: 'meal-snack',
+              name: 'سناك متوازن: زبادي يوناني غير محلى مع قرفة وحفنة لوز نيء',
+              timingLabel: 'بعد الاستيقاظ بـ 8.5 ساعة',
+              timingType: 'wake',
+              offsetHours: 8.5,
+              calories: 320,
+              protein: 20,
+              giLabel: 'GI: منخفض 20–38',
+              benefit: 'يسد الجوع ويدعم حساسية الإنسولين بفضل القرفة واللوز.',
+              notes: 'تجنب النقرشة العشوائية بين الوجبات.',
+              completed: false,
+            },
+            {
+              id: 'meal-evening',
+              name: 'الوجبة المسائية: فيليه سمك مشوي أو ملوخية خفيفة مع دجاج + خضار بالبخار + بطاطا حلوة مسلوقة',
+              timingLabel: 'قبل النوم بـ 3 ساعات',
+              timingType: 'sleep',
+              offsetHours: -3,
+              calories: 590,
+              protein: 42,
+              giLabel: 'GI: منخفض 25–45',
+              benefit: 'عشاء خفيف على المعدة وغني بالبروتين لهضم مريح قبل النوم.',
+              notes: 'يتوقف الأكل الصلب تماماً بعد هذه الوجبة.',
+              completed: false,
+            },
+            {
+              id: 'meal-night-herbal',
+              name: 'بديل القهوة الليلية: ماء + مشروب أعشاب دافئ خالٍ من الكافيين (نعناع، زنجبيل، كمون، بابونج، أو قهوة Decaf)',
+              timingLabel: 'قبل النوم بـ 1.5 ساعة',
+              timingType: 'sleep',
+              offsetHours: -1.5,
+              calories: 0,
+              protein: 0,
+              giLabel: 'GI: 0 صفر',
+              benefit: 'تهدئة الجهاز الهضمي والأعصاب وتهيئة الجسم لنوم عميق.',
+              notes: 'بدون إضافة سكر.',
+              completed: false,
+            },
+          ];
+        }
+
+        function getDefaultHabits() {
+          return [
+            { id: 'h-1', label: 'شرب الماء بانتظام', checked: false },
+            { id: 'h-2', label: 'البدء بالخضار ثم البروتين وتأخير النشويات', checked: false },
+            { id: 'h-3', label: 'الاكتفاء بوجبات مشبعة بدون نقرشة', checked: false },
+            { id: 'h-4', label: 'إيقاف الكافيين قبل النوم بـ 6–8 ساعات', checked: false },
+            { id: 'h-5', label: 'إيقاف الأكل قبل النوم بـ 3 ساعات', checked: false },
+            { id: 'h-6', label: 'المشي الهادئ 10–15 دقيقة بعد الوجبات', checked: false },
+            { id: 'h-7', label: 'متابعة راحة الهضم والانتفاخ', checked: false },
+            { id: 'h-8', label: 'النوم 7 ساعات فأكثر', checked: false },
+          ];
+        }
+
+        function getDefaultRecipes() {
+          return [
+            {
+              id: 'rec-okra',
+              name: 'إيدام البامية الصحي بدون قلي',
+              ingredients: [
+                '250 جم بامية طازجة أو مجمدة',
+                '180 جم صدر دجاج أو لحم هبر مقطع',
+                '2 طماطم معصورة + ملعقة معجون طماطم',
+                'بصلة مفرومة + 3 فصوص ثوم + كزبرة خضراء',
+                'ملعقة صغيرة زيت زيتون + كمون وفلفل أسود',
+              ],
+              steps: [
+                'شوّح البصل والثوم بملعقة صغيرة زيت زيتون مع رشة ماء حتى يذبل.',
+                'أضف قطع الدجاج أو اللحم الهبر وقلّب حتى يتغير لونها.',
+                'أضف عصير الطماطم والبهارات واتركه يتسبك 10 دقائق، ثم أضف البامية وماءً ساخناً.',
+                'اتركها على نار هادئة 20 دقيقة، وتُقدّم مع 5 ملاعق أرز بسمتي أو برغل.',
+              ],
+              calories: 590,
+              protein: 44,
+              giLabel: 'منخفض (GI: 32–42)',
+              digestionNote: 'ألياف البامية اللطيفة تهدئ المعدة، وتخفيف الزيت يمنع الحموضة والانتفاخ.',
+            },
+            {
+              id: 'rec-green-beans',
+              name: 'إيدام الفاصوليا الخضراء',
+              ingredients: [
+                '250 جم فاصوليا خضراء مقطعة',
+                '180 جم لحم هبر أو صدر دجاج',
+                'بصلة متوسطة + 2 فص ثوم + حبتان طماطم مفرومة',
+                'ملعقة صغيرة زيت زيتون + كركم وقرفة خفيفة',
+              ],
+              steps: [
+                'اطبخ البصل مع اللحم أو الدجاج في قدر غير لاصق بملعقة صغيرة زيت زيتون.',
+                'أضف الطماطم المفرومة والماء الدافئ واتركها تنضج جزئياً.',
+                'أضف الفاصوليا الخضراء واتركها على نار متوسطة 15–20 دقيقة.',
+              ],
+              calories: 560,
+              protein: 43,
+              giLabel: 'منخفض (GI: 28–38)',
+              digestionNote: 'وجبة خفيفة على القولون وغنية بالألياف القابلة للذوبان التي تبطئ امتصاص السكر.',
+            },
+            {
+              id: 'rec-molokhia',
+              name: 'الملوخية الصحية',
+              ingredients: [
+                '250 جم أوراق ملوخية مفرومة',
+                '180 جم صدر دجاج مسلوق + كوب مرق منزوع الدسم',
+                '3 فصوص ثوم مهروس + ملعقة صغيرة كزبرة جافة',
+                'نصف ملعقة صغيرة زيت زيتون للطشة الصحية',
+              ],
+              steps: [
+                'اسلق صدر الدجاج وأزل أي دهون طافية من المرق.',
+                'أضف الملوخية إلى المرق الساخن وقلّب على نار هادئة دون غليان مستمر.',
+                'حمّر الثوم والكزبرة بنصف ملعقة زيت زيتون فقط وأضفها للملوخية.',
+              ],
+              calories: 520,
+              protein: 45,
+              giLabel: 'منخفض (GI: 25–35)',
+              digestionNote: 'تقليل دهن الطشة يجعل الملوخية سهلة الهضم ومناسبة دون ثقل أو ارتجاع.',
+            },
+            {
+              id: 'rec-moussaka',
+              name: 'مسقعة الفرن الصحية',
+              ingredients: [
+                'حبة باذنجان متوسطة شرائح + حبة كوسة',
+                '180 جم لحم مفروم قليل الدسم جداً',
+                'فلفل رومي ملون + بصل + عصير طماطم طازجة',
+                'ملعقة صغيرة زيت زيتون + رشة كمون وأوريجانو',
+              ],
+              steps: [
+                'امسح شرائح الباذنجان والكوسة بفرشاة زيت زيتون واشوها بالفرن بدل القلي.',
+                'عصّج اللحم الهبر مع البصل والطماطم والبهارات بدون دهون إضافية.',
+                'رتب الخضار المشوية واللحم في صينية وأدخلها الفرن 20 دقيقة.',
+              ],
+              calories: 540,
+              protein: 40,
+              giLabel: 'منخفض (GI: 25–35)',
+              digestionNote: 'شوي الباذنجان بدلاً من قليه يوفر مئات السعرات ويمنع تلبك المعدة.',
+            },
+            {
+              id: 'rec-curry-chicken',
+              name: 'دجاج بالكاري الخفيف',
+              ingredients: [
+                '180 جم صدر دجاج مكعبات',
+                'كوب خضار مشكلة (كوسة، فلفل رومي، بروكلي)',
+                'نصف كوب حليب جوز هند لايت أو زبادي يوناني',
+                'ملعقة صغيرة كاري + كركم + زنجبيل طازج + ثوم',
+              ],
+              steps: [
+                'تبّل مكعبات الدجاج بالكاري والكركم والزنجبيل.',
+                'شوّح الدجاج مع البصل والثوم بملعقة صغيرة زيت زيتون.',
+                'أضف الخضار وقليلاً من الماء، وعند النضج أطفئ النار وأضف الزبادي اليوناني.',
+              ],
+              calories: 575,
+              protein: 46,
+              giLabel: 'منخفض (GI: 30–40)',
+              digestionNote: 'الزنجبيل والكركم يدعمان حركة الأمعاء ويقللان الانتفاخ بشكل طبيعي.',
+            },
+            {
+              id: 'rec-herb-chicken',
+              name: 'صينية الدجاج بالأعشاب',
+              ingredients: [
+                '200 جم صدر دجاج متبل بالليمون وإكليل الجبل والزعتر البري',
+                'كوسة + جزر + بصل شرائح + فلفل رومي',
+                'ملعقة صغيرة زيت زيتون + 120 جم بطاطا حلوة مكعبات',
+              ],
+              steps: [
+                'اخلط الخضار ومكعبات البطاطا الحلوة مع الأعشاب والليمون وزيت الزيتون.',
+                'ضعها في صينية الفرن وفوقها شرائح الدجاج المتبلة.',
+                'غطّها وأدخلها الفرن 30–35 دقيقة على 200 مئوية.',
+              ],
+              calories: 610,
+              protein: 48,
+              giLabel: 'منخفض (GI: 35–44)',
+              digestionNote: 'الزعتر وإكليل الجبل يقللان الغازات، والطبخ بالفرن يحافظ على خفة الوجبة.',
+            },
+            {
+              id: 'rec-fish-sweet-potato',
+              name: 'فيليه سمك مع بطاطا حلوة مسلوقة',
+              ingredients: [
+                '200 جم فيليه سمك أبيض أو سلمون',
+                '150 جم بطاطا حلوة مسلوقة ومقطعة',
+                'بروكلي وكوسة مطهوة على البخار',
+                'عصير ليمون + كمون + شبت + ملعقة صغيرة زيت زيتون',
+              ],
+              steps: [
+                'تبّل فيليه السمك بالليمون والكمون والشبت واشوه بالفرن 12–15 دقيقة.',
+                'اسلق البطاطا الحلوة بالقشر ثم قشّرها لتقليل مؤشرها الجلايسيمي.',
+                'قدّم السمك مع الخضار بالبخار والبطاطا الحلوة.',
+              ],
+              calories: 585,
+              protein: 42,
+              giLabel: 'منخفض (GI: 25–44)',
+              digestionNote: 'أسرع وجبة هضماً؛ مثالية للغداء أو العشاء دون أي إجهاد على المعدة.',
+            },
+          ];
+        }
+
+        function getDefaultFoods() {
+          return [
+            { id: 'f-1', name: 'صدر الدجاج المشوي', category: 'البروتينات الحيوانية', calories: 165, protein: 31, carbs: 0, fat: 3.6, gi: 0, giBadge: '0 (منخفض)' },
+            { id: 'f-2', name: 'صدر الدجاج النيء', category: 'البروتينات الحيوانية', calories: 120, protein: 22.5, carbs: 0, fat: 2.6, gi: 0, giBadge: '0 (منخفض)' },
+            { id: 'f-3', name: 'اللحم الهبر', category: 'البروتينات الحيوانية', calories: 185, protein: 28, carbs: 0, fat: 7.5, gi: 0, giBadge: '0 (منخفض)' },
+            { id: 'f-4', name: 'التونة بالماء', category: 'البروتينات الحيوانية', calories: 116, protein: 25.5, carbs: 0, fat: 0.8, gi: 0, giBadge: '0 (منخفض)' },
+            { id: 'f-5', name: 'الروبيان', category: 'البروتينات الحيوانية', calories: 99, protein: 24, carbs: 0.2, fat: 0.3, gi: 0, giBadge: '0 (منخفض)' },
+            { id: 'f-6', name: 'السلمون', category: 'البروتينات الحيوانية', calories: 206, protein: 22, carbs: 0, fat: 12.4, gi: 0, giBadge: '0 (منخفض)' },
+            { id: 'f-7', name: 'السمك الأبيض', category: 'البروتينات الحيوانية', calories: 96, protein: 20.5, carbs: 0, fat: 1.3, gi: 0, giBadge: '0 (منخفض)' },
+            { id: 'f-8', name: 'البيض المسلوق', category: 'البروتينات الحيوانية', calories: 155, protein: 12.6, carbs: 1.1, fat: 10.6, gi: 0, giBadge: '0 (منخفض)' },
+            { id: 'f-9', name: 'بياض البيض', category: 'البروتينات الحيوانية', calories: 52, protein: 10.9, carbs: 0.7, fat: 0.2, gi: 0, giBadge: '0 (منخفض)' },
+            { id: 'f-10', name: 'الجبن القريش', category: 'الألبان', calories: 98, protein: 11.1, carbs: 3.4, fat: 4.3, gi: 15, giBadge: '15 (منخفض)' },
+            { id: 'f-11', name: 'الزبادي اليوناني', category: 'الألبان', calories: 73, protein: 9.9, carbs: 3.9, fat: 1.9, gi: 15, giBadge: '15 (منخفض)' },
+            { id: 'f-12', name: 'العدس (مطبوخ)', category: 'البقوليات', calories: 116, protein: 9, carbs: 20, fat: 0.4, gi: 29, giBadge: '29 (منخفض)' },
+            { id: 'f-13', name: 'الحمص (مطبوخ)', category: 'البقوليات', calories: 164, protein: 8.9, carbs: 27.4, fat: 2.6, gi: 28, giBadge: '28 (منخفض)' },
+            { id: 'f-14', name: 'الفول (مطبوخ)', category: 'البقوليات', calories: 110, protein: 7.6, carbs: 19.7, fat: 0.4, gi: 40, giBadge: '40 (منخفض)' },
+            { id: 'f-15', name: 'البطاطا الحلوة المسلوقة', category: 'النشويات والحبوب', calories: 76, protein: 1.4, carbs: 17.7, fat: 0.1, gi: 44, giBadge: '44 (منخفض)' },
+            { id: 'f-16', name: 'البرغل (مطبوخ)', category: 'النشويات والحبوب', calories: 83, protein: 3.1, carbs: 18.6, fat: 0.2, gi: 48, giBadge: '48 (منخفض)' },
+            { id: 'f-17', name: 'الكينوا (مطبوخة)', category: 'النشويات والحبوب', calories: 120, protein: 4.4, carbs: 21.3, fat: 1.9, gi: 53, giBadge: '53 (منخفض)' },
+            { id: 'f-18', name: 'الأرز البسمتي (مطبوخ)', category: 'النشويات والحبوب', calories: 121, protein: 3.5, carbs: 25.2, fat: 0.4, gi: 50, giBadge: '50 (منخفض)' },
+            { id: 'f-19', name: 'الشوفان (جاف)', category: 'النشويات والحبوب', calories: 389, protein: 16.9, carbs: 66.3, fat: 6.9, gi: 55, giBadge: '55 (منخفض)' },
+            { id: 'f-20', name: 'خبز الشعير', category: 'النشويات والحبوب', calories: 247, protein: 9, carbs: 45, fat: 3, gi: 45, giBadge: '45 (منخفض)' },
+            { id: 'f-21', name: 'البامية', category: 'الخضروات', calories: 33, protein: 1.9, carbs: 7.5, fat: 0.2, gi: 20, giBadge: '20 (منخفض)' },
+            { id: 'f-22', name: 'الفاصوليا الخضراء', category: 'الخضروات', calories: 31, protein: 1.8, carbs: 7, fat: 0.2, gi: 15, giBadge: '15 (منخفض)' },
+            { id: 'f-23', name: 'الملوخية', category: 'الخضروات', calories: 36, protein: 3.8, carbs: 5.5, fat: 0.4, gi: 15, giBadge: '15 (منخفض)' },
+            { id: 'f-24', name: 'الكوسة', category: 'الخضروات', calories: 17, protein: 1.2, carbs: 3.1, fat: 0.3, gi: 15, giBadge: '15 (منخفض)' },
+            { id: 'f-25', name: 'الخيار', category: 'الخضروات', calories: 15, protein: 0.7, carbs: 3.6, fat: 0.1, gi: 15, giBadge: '15 (منخفض)' },
+            { id: 'f-26', name: 'السبانخ', category: 'الخضروات', calories: 23, protein: 2.9, carbs: 3.6, fat: 0.4, gi: 15, giBadge: '15 (منخفض)' },
+            { id: 'f-27', name: 'الفراولة', category: 'الفواكه', calories: 32, protein: 0.7, carbs: 7.7, fat: 0.3, gi: 40, giBadge: '40 (منخفض)' },
+            { id: 'f-28', name: 'التوت', category: 'الفواكه', calories: 57, protein: 0.7, carbs: 14.5, fat: 0.3, gi: 40, giBadge: '40 (منخفض)' },
+            { id: 'f-29', name: 'التفاح', category: 'الفواكه', calories: 52, protein: 0.3, carbs: 13.8, fat: 0.2, gi: 36, giBadge: '36 (منخفض)' },
+            { id: 'f-30', name: 'البرتقال', category: 'الفواكه', calories: 47, protein: 0.9, carbs: 11.8, fat: 0.1, gi: 43, giBadge: '43 (منخفض)' },
+            { id: 'f-31', name: 'الأفوكادو', category: 'الدهون الصحية والمكسرات', calories: 160, protein: 2, carbs: 8.5, fat: 14.7, gi: 15, giBadge: '15 (منخفض)' },
+            { id: 'f-32', name: 'اللوز', category: 'الدهون الصحية والمكسرات', calories: 579, protein: 21.2, carbs: 21.6, fat: 49.9, gi: 0, giBadge: '0 (منخفض)' },
+            { id: 'f-33', name: 'بذور الشيا', category: 'الدهون الصحية والمكسرات', calories: 486, protein: 16.5, carbs: 42.1, fat: 30.7, gi: 1, giBadge: '1 (منخفض)' },
+            { id: 'f-34', name: 'زيت الزيتون', category: 'الدهون الصحية والمكسرات', calories: 884, protein: 0, carbs: 0, fat: 100, gi: 0, giBadge: '0 (منخفض)' },
+          ];
+        }
+
+        function getDefaultWeightLogs() {
+          const today = new Date().toISOString().split('T')[0];
+          const logs = [];
+          for (let i = 0; i <= 12; i++) {
+            logs.push({
+              weekNumber: i,
+              date: i === 0 ? today : '',
+              weight: i === 0 ? 110 : null,
+              waist: null,
+              sleepHours: i === 0 ? 9 : null,
+              caffeineStop: i === 0 ? 'نعم' : '',
+              digestion: i === 0 ? 'مريح' : '',
+              notes: i === 0 ? 'نقطة البداية والالتزام بالروتين الجديد' : '',
+            });
+          }
+          return logs;
+        }
+
+        function getDefaultState() {
+          return {
+            wakeTime: '12:00',
+            sleepTime: '03:00',
+            meals: getDefaultMeals(),
+            habits: getDefaultHabits(),
+            calculator: {
+              gender: 'female',
+              age: 30,
+              weight: 110,
+              height: 167,
+              activityFactor: 1.375,
+              proteinPct: 25,
+              carbsPct: 45,
+              fatPct: 30,
+              useCustomCalories: false,
+              customCalories: 2020,
+            },
+            recipes: getDefaultRecipes(),
+            foods: getDefaultFoods(),
+            weightLogs: getDefaultWeightLogs(),
+          };
+        }
+
+        function mergeWithDefaults(parsed) {
+          const d = getDefaultState();
+          return {
+            wakeTime: typeof parsed.wakeTime === 'string' ? parsed.wakeTime : d.wakeTime,
+            sleepTime: typeof parsed.sleepTime === 'string' ? parsed.sleepTime : d.sleepTime,
+            meals: Array.isArray(parsed.meals) ? parsed.meals : d.meals,
+            habits: Array.isArray(parsed.habits) ? parsed.habits : d.habits,
+            calculator: parsed.calculator ? Object.assign({}, d.calculator, parsed.calculator) : d.calculator,
+            recipes: Array.isArray(parsed.recipes) ? parsed.recipes : d.recipes,
+            foods: Array.isArray(parsed.foods) ? parsed.foods : d.foods,
+            weightLogs: Array.isArray(parsed.weightLogs) && parsed.weightLogs.length ? parsed.weightLogs : d.weightLogs,
+          };
+        }
+
+        function loadState() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return getDefaultState();
+            return mergeWithDefaults(JSON.parse(raw));
+          } catch (e) {
+            return getDefaultState();
+          }
+        }
+
+        function saveState() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        let state = loadState();
+        let activeTab = 'daily';
+        let foodSearchQuery = '';
+        let foodCategoryFilter = 'الكل';
+        let selectedFoodId = state.foods[0] ? state.foods[0].id : '';
+        let portionGrams = 150;
+        let toastTimer = null;
+
+        function esc(str) {
+          return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function notify(msg) {
+          const root = document.getElementById('toast-root');
+          const txt = document.getElementById('toast-text');
+          txt.textContent = msg;
+          root.classList.remove('hidden');
+          root.classList.add('flex');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            root.classList.add('hidden');
+            root.classList.remove('flex');
+          }, 2800);
+        }
+
+        // دوال الوقت
+        function parseTimeMin(t) {
+          const parts = (t || '12:00').split(':');
+          const h = Number(parts[0]) || 0;
+          const m = Number(parts[1]) || 0;
+          return ((h * 60 + m) % 1440 + 1440) % 1440;
+        }
+
+        function formatMinArabic(min) {
+          const n = ((Math.round(min) % 1440) + 1440) % 1440;
+          const h24 = Math.floor(n / 60);
+          const m = n % 60;
+          const period = h24 >= 12 ? 'م' : 'ص';
+          const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+          return String(h12).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ' ' + period;
+        }
+
+        function calcSleepHours(wake, sleep) {
+          const diff = (parseTimeMin(wake) - parseTimeMin(sleep) + 1440) % 1440;
+          return Math.round((diff / 60) * 10) / 10;
+        }
+
+        function getMealMin(meal) {
+          if (meal.timingType === 'fixed' && meal.fixedTime) return parseTimeMin(meal.fixedTime);
+          const base = meal.timingType === 'sleep' ? parseTimeMin(state.sleepTime) : parseTimeMin(state.wakeTime);
+          return ((base + Math.round((meal.offsetHours || 0) * 60)) % 1440 + 1440) % 1440;
+        }
+
+        function getSortedMeals() {
+          const wakeMin = parseTimeMin(state.wakeTime);
+          return [...state.meals].sort((a, b) => {
+            const aSince = (getMealMin(a) - wakeMin + 1440) % 1440;
+            const bSince = (getMealMin(b) - wakeMin + 1440) % 1440;
+            return aSince - bSince;
+          });
+        }
+
+        // دوال الحاسبة
+        function calcBMI(w, h) {
+          if (!w || !h || h <= 0) return 0;
+          const hm = h / 100;
+          return Math.round((w / (hm * hm)) * 10) / 10;
+        }
+
+        function getBMIBadge(bmi) {
+          if (bmi <= 0) return { label: '—', cls: 'bg-slate-100 text-slate-600' };
+          if (bmi < 18.5) return { label: 'نقص وزن', cls: 'bg-sky-50 text-sky-700' };
+          if (bmi < 25) return { label: 'وزن طبيعي', cls: 'bg-emerald-50 text-[#2D6A4F]' };
+          if (bmi < 30) return { label: 'زيادة وزن', cls: 'bg-amber-50 text-amber-700' };
+          return { label: 'سمنة', cls: 'bg-rose-50 text-rose-700' };
+        }
+
+        function getTargets() {
+          const c = state.calculator;
+          const bmi = calcBMI(c.weight, c.height);
+          const base = 10 * c.weight + 6.25 * c.height - 5 * c.age;
+          const bmr = Math.round(c.gender === 'male' ? base + 5 : base - 161);
+          const tdee = Math.round(bmr * c.activityFactor);
+          const suggestedCalories = Math.round(Math.max(tdee - 500, bmr, 1200));
+          const targetCalories = c.useCustomCalories ? Math.max(800, c.customCalories || suggestedCalories) : suggestedCalories;
+          const proteinGrams = Math.round((targetCalories * (c.proteinPct / 100)) / 4);
+          const carbsGrams = Math.round((targetCalories * (c.carbsPct / 100)) / 4);
+          const fatGrams = Math.round((targetCalories * (c.fatPct / 100)) / 9);
+          return { bmi, bmr, tdee, suggestedCalories, targetCalories, proteinGrams, carbsGrams, fatGrams };
+        }
+
+        // رسم شريط التنقل السفلي
+        function renderNav() {
+          const tabs = [
+            { id: 'daily', label: 'اليومي', icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>' },
+            { id: 'calculator', label: 'الحاسبة', icon: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>' },
+            { id: 'recipes', label: 'المطبوخات', icon: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>' },
+            { id: 'foods', label: 'القيم', icon: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>' },
+            { id: 'weight', label: 'الوزن', icon: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>' },
+          ];
+
+          const nav = document.getElementById('bottom-nav');
+          nav.innerHTML = tabs
+            .map((t) => {
+              const isAct = activeTab === t.id;
+              return `
+              <button type="button" data-tab="${t.id}" class="flex min-h-[60px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-medium transition active:scale-95 ${
+                isAct ? 'text-[#1B4965]' : 'text-slate-500'
+              }">
+                <div class="flex h-7 w-11 items-center justify-center rounded-full ${isAct ? 'bg-[#1B4965]/12 text-[#1B4965]' : ''}">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${isAct ? '2.3' : '1.9'}" stroke-linecap="round" stroke-linejoin="round">${t.icon}</svg>
+                </div>
+                <span class="${isAct ? 'font-bold' : ''}">${t.label}</span>
+              </button>`;
+            })
+            .join('');
+
+          nav.querySelectorAll('button[data-tab]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              activeTab = btn.getAttribute('data-tab');
+              render();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+          });
+        }
+
+        // 1) تبويب اليومي
+        function renderDailyTab() {
+          const targets = getTargets();
+          const sorted = getSortedMeals();
+          const sleepHours = calcSleepHours(state.wakeTime, state.sleepTime);
+
+          const completedMeals = state.meals.filter((m) => m.completed);
+          const actualCal = completedMeals.reduce((s, m) => s + (m.calories || 0), 0);
+          const actualPro = completedMeals.reduce((s, m) => s + (m.protein || 0), 0);
+          const plannedCal = state.meals.reduce((s, m) => s + (m.calories || 0), 0);
+          const plannedPro = state.meals.reduce((s, m) => s + (m.protein || 0), 0);
+          const remCal = targets.targetCalories - actualCal;
+          const remPro = targets.proteinGrams - actualPro;
+          const calPct = Math.min(100, Math.round((actualCal / Math.max(targets.targetCalories, 1)) * 100));
+          const proPct = Math.min(100, Math.round((actualPro / Math.max(targets.proteinGrams, 1)) * 100));
+          const doneHabits = state.habits.filter((h) => h.checked).length;
+
+          const container = document.getElementById('app-content');
+          container.innerHTML = `
+          <div class="space-y-4">
+            <section class="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70">
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-[#1B4965]">ملخص التغذية اليومي</h2>
+                <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">المخطط: ${plannedCal} سعرة | ${plannedPro} جم بروتين</span>
+              </div>
+              <div class="space-y-3">
+                <div class="rounded-2xl bg-slate-50 p-3">
+                  <div class="mb-1.5 flex items-center justify-between text-xs">
+                    <span class="font-bold text-slate-700">السعرات الفعلية: ${actualCal} / ${targets.targetCalories} سعرة</span>
+                    <span class="font-bold ${remCal >= 0 ? 'text-[#1B4965]' : 'text-rose-600'}">${remCal >= 0 ? 'المتبقي: ' + remCal + ' سعرة' : 'تجاوز بـ ' + Math.abs(remCal) + ' سعرة'}</span>
+                  </div>
+                  <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+                    <div class="h-full rounded-full bg-[#1B4965] transition-all duration-300" style="width:${calPct}%"></div>
+                  </div>
+                </div>
+                <div class="rounded-2xl bg-emerald-50/50 p-3">
+                  <div class="mb-1.5 flex items-center justify-between text-xs">
+                    <span class="font-bold text-slate-700">البروتين الفعلي: ${actualPro} / ${targets.proteinGrams} جم</span>
+                    <span class="font-bold text-[#2D6A4F]">${remPro >= 0 ? 'المتبقي: ' + remPro + ' جم' : 'تم تجاوز الهدف بـ ' + Math.abs(remPro) + ' جم'}</span>
+                  </div>
+                  <div class="h-2.5 w-full overflow-hidden rounded-full bg-emerald-100">
+                    <div class="h-full rounded-full bg-[#2D6A4F] transition-all duration-300" style="width:${proPct}%"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70">
+              <div class="mb-3 flex items-center justify-between">
+                <h2 class="text-sm font-bold text-[#1B4965]">توقيت اليوم والنوم</h2>
+                <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-[#2D6A4F]">ساعات النوم: ${sleepHours} ساعات</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="block rounded-2xl border border-slate-200 bg-slate-50/60 p-2.5">
+                  <span class="mb-1 block text-[11px] font-medium text-slate-500">وقت الاستيقاظ</span>
+                  <input id="input-wake-time" type="time" value="${esc(state.wakeTime)}" class="w-full bg-transparent text-sm font-bold text-slate-800 outline-none" />
+                </label>
+                <label class="block rounded-2xl border border-slate-200 bg-slate-50/60 p-2.5">
+                  <span class="mb-1 block text-[11px] font-medium text-slate-500">النوم المستهدف</span>
+                  <input id="input-sleep-time" type="time" value="${esc(state.sleepTime)}" class="w-full bg-transparent text-sm font-bold text-slate-800 outline-none" />
+                </label>
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              <div class="flex items-center justify-between px-1">
+                <div>
+                  <h2 class="text-base font-bold text-[#1B4965]">الروتين الغذائي اليومي</h2>
+                  <p class="text-[11px] text-slate-500">اضغط علامة الصح عند تناول الوجبة لحساب الفعلي</p>
+                </div>
+                <button id="btn-add-meal" type="button" class="rounded-xl bg-[#1B4965] px-3 py-2 text-xs font-bold text-white shadow-sm active:scale-95">+ إضافة وجبة</button>
+              </div>
+
+              ${sorted
+                .map((meal) => {
+                  const timeStr = formatMinArabic(getMealMin(meal));
+                  return `
+                  <div class="rounded-3xl bg-white p-4 shadow-sm ring-1 transition ${meal.completed ? 'bg-emerald-50/30 ring-[#2D6A4F]/40' : 'ring-slate-200/70'}">
+                    <div class="flex items-start gap-3">
+                      <button type="button" data-toggle-meal="${esc(meal.id)}" class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border-2 transition ${
+                        meal.completed ? 'border-[#2D6A4F] bg-[#2D6A4F] text-white' : 'border-slate-300 bg-white text-transparent'
+                      }">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                      </button>
+                      <div class="min-w-0 flex-1">
+                        <div class="mb-1.5 flex flex-wrap items-center justify-between gap-1.5">
+                          <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="rounded-lg bg-[#1B4965] px-2 py-0.5 text-[11px] font-bold text-white">${esc(timeStr)}</span>
+                            <span class="text-[11px] font-medium text-slate-500">${esc(meal.timingLabel)}</span>
+                          </div>
+                          <div class="flex items-center gap-1">
+                            <button type="button" data-edit-meal="${esc(meal.id)}" class="rounded-lg px-2 py-1 text-xs font-bold text-[#1B4965] hover:bg-slate-100">تعديل</button>
+                            <button type="button" data-del-meal="${esc(meal.id)}" class="rounded-lg px-2 py-1 text-xs font-bold text-rose-600 hover:bg-rose-50">حذف</button>
+                          </div>
+                        </div>
+                        <h3 class="text-sm font-bold leading-relaxed ${meal.completed ? 'text-[#2D6A4F]' : 'text-slate-800'}">${esc(meal.name)}</h3>
+                        <div class="mt-2.5 flex flex-wrap gap-1.5 text-[11px] font-bold">
+                          <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-slate-700">${meal.calories} سعرة</span>
+                          <span class="rounded-lg bg-sky-50 px-2.5 py-1 text-[#1B4965]">${meal.protein} جم بروتين</span>
+                          <span class="rounded-lg bg-emerald-50 px-2.5 py-1 text-[#2D6A4F]">${esc(meal.giLabel)}</span>
+                        </div>
+                        ${
+                          meal.benefit || meal.notes
+                            ? `<div class="mt-2.5 space-y-1 border-t border-slate-100 pt-2 text-xs text-slate-600">
+                                ${meal.benefit ? `<p><span class="font-bold text-[#2D6A4F]">الفائدة: </span>${esc(meal.benefit)}</p>` : ''}
+                                ${meal.notes ? `<p><span class="font-bold text-slate-700">ملاحظة: </span>${esc(meal.notes)}</p>` : ''}
+                               </div>`
+                            : ''
+                        }
+                      </div>
+                    </div>
+                  </div>`;
+                })
+                .join('')}
+            </section>
+
+            <section class="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70">
+              <div class="mb-3 flex items-center justify-between">
+                <h2 class="text-base font-bold text-[#1B4965]">العادات اليومية (${doneHabits}/${state.habits.length})</h2>
+                <button id="btn-new-day" type="button" class="rounded-xl border border-[#2D6A4F]/30 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-[#2D6A4F] active:scale-95">بدء يوم جديد</button>
+              </div>
+              <div class="space-y-2">
+                ${state.habits
+                  .map(
+                    (h) => `
+                  <button type="button" data-toggle-habit="${esc(h.id)}" class="flex w-full items-center gap-3 rounded-2xl border p-3 text-right transition ${
+                    h.checked ? 'border-[#2D6A4F]/30 bg-emerald-50/60 text-[#2D6A4F]' : 'border-slate-200/80 bg-slate-50/40 text-slate-700'
+                  }">
+                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border-2 ${
+                      h.checked ? 'border-[#2D6A4F] bg-[#2D6A4F] text-white' : 'border-slate-300 bg-white text-transparent'
+                    }">
+                      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <span class="text-sm font-medium ${h.checked ? 'line-through opacity-85' : ''}">${esc(h.label)}</span>
+                  </button>`
+                  )
+                  .join('')}
+              </div>
+            </section>
+          </div>`;
+
+          document.getElementById('input-wake-time').addEventListener('change', (e) => {
+            state.wakeTime = e.target.value || '12:00';
+            saveState();
+            render();
+          });
+          document.getElementById('input-sleep-time').addEventListener('change', (e) => {
+            state.sleepTime = e.target.value || '03:00';
+            saveState();
+            render();
+          });
+          document.getElementById('btn-add-meal').addEventListener('click', () => openMealModal(null));
+          document.getElementById('btn-new-day').addEventListener('click', () => {
+            state.meals.forEach((m) => (m.completed = false));
+            state.habits.forEach((h) => (h.checked = false));
+            saveState();
+            render();
+            notify('تم تصفير اليوم بنجاح، يوم صحي موفق!');
+          });
+
+          container.querySelectorAll('[data-toggle-meal]').forEach((el) => {
+            el.addEventListener('click', () => {
+              const id = el.getAttribute('data-toggle-meal');
+              const m = state.meals.find((x) => x.id === id);
+              if (m) {
+                m.completed = !m.completed;
+                saveState();
+                render();
+              }
+            });
+          });
+          container.querySelectorAll('[data-edit-meal]').forEach((el) => {
+            el.addEventListener('click', () => {
+              const id = el.getAttribute('data-edit-meal');
+              const m = state.meals.find((x) => x.id === id);
+              if (m) openMealModal(m);
+            });
+          });
+          container.querySelectorAll('[data-del-meal]').forEach((el) => {
+            el.addEventListener('click', () => {
+              const id = el.getAttribute('data-del-meal');
+              state.meals = state.meals.filter((x) => x.id !== id);
+              saveState();
+              render();
+              notify('تم حذف الوجبة');
+            });
+          });
+          container.querySelectorAll('[data-toggle-habit]').forEach((el) => {
+            el.addEventListener('click', () => {
+              const id = el.getAttribute('data-toggle-habit');
+              const h = state.habits.find((x) => x.id === id);
+              if (h) {
+                h.checked = !h.checked;
+                saveState();
+                render();
+              }
+            });
+          });
+        }
+
+        function openMealModal(meal) {
+          const isNew = !meal;
+          const m = meal
+            ? Object.assign({}, meal)
+            : {
+                id: 'meal-' + Date.now(),
+                name: '',
+                timingLabel: 'وجبة إضافية',
+                timingType: 'wake',
+                offsetHours: 4,
+                fixedTime: '16:00',
+                calories: 250,
+                protein: 20,
+                giLabel: 'GI: منخفض',
+                benefit: '',
+                notes: '',
+                completed: false,
+              };
+
+          const root = document.getElementById('modal-root');
+          root.innerHTML = `
+          <div class="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 sm:items-center sm:p-4">
+            <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-5 shadow-xl sm:rounded-3xl">
+              <div class="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-base font-bold text-[#1B4965]">${isNew ? 'إضافة وجبة جديدة' : 'تعديل الوجبة'}</h3>
+                <button id="modal-close" type="button" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600">✕</button>
+              </div>
+              <div class="space-y-3 text-sm">
+                <div>
+                  <label class="mb-1 block text-xs font-bold text-slate-600">اسم ومحتوى الوجبة</label>
+                  <textarea id="m-name" rows="2" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none focus:border-[#1B4965]">${esc(m.name)}</textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-slate-600">السعرات</label>
+                    <input id="m-cal" type="number" min="0" value="${m.calories}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-slate-600">البروتين (جم)</label>
+                    <input id="m-pro" type="number" min="0" value="${m.protein}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-slate-600">نوع التوقيت</label>
+                    <select id="m-type" class="w-full rounded-xl border border-slate-200 bg-white p-2.5 outline-none">
+                      <option value="wake" ${m.timingType === 'wake' ? 'selected' : ''}>بعد الاستيقاظ</option>
+                      <option value="sleep" ${m.timingType === 'sleep' ? 'selected' : ''}>قبل/بعد النوم</option>
+                      <option value="fixed" ${m.timingType === 'fixed' ? 'selected' : ''}>توقيت ثابت</option>
+                    </select>
+                  </div>
+                  <div id="m-offset-wrap" class="${m.timingType === 'fixed' ? 'hidden' : ''}">
+                    <label class="mb-1 block text-xs font-bold text-slate-600">الفارق بالساعات</label>
+                    <input id="m-offset" type="number" step="0.5" value="${m.offsetHours}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" />
+                  </div>
+                  <div id="m-fixed-wrap" class="${m.timingType === 'fixed' ? '' : 'hidden'}">
+                    <label class="mb-1 block text-xs font-bold text-slate-600">الساعة</label>
+                    <input id="m-fixed" type="time" value="${esc(m.fixedTime || '16:00')}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-slate-600">وصف التوقيت</label>
+                    <input id="m-tlabel" type="text" value="${esc(m.timingLabel)}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-slate-600">المؤشر الجلايسيمي</label>
+                    <input id="m-gi" type="text" value="${esc(m.giLabel)}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" />
+                  </div>
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-bold text-slate-600">الفائدة</label>
+                  <input id="m-benefit" type="text" value="${esc(m.benefit)}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-bold text-slate-600">ملاحظات</label>
+                  <input id="m-notes" type="text" value="${esc(m.notes)}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" />
+                </div>
+                <button id="m-save" type="button" class="w-full rounded-2xl bg-[#1B4965] py-3 font-bold text-white">حفظ الوجبة</button>
+              </div>
+            </div>
+          </div>`;
+
+          document.getElementById('modal-close').onclick = () => (root.innerHTML = '');
+          document.getElementById('m-type').onchange = (e) => {
+            const val = e.target.value;
+            document.getElementById('m-offset-wrap').classList.toggle('hidden', val === 'fixed');
+            document.getElementById('m-fixed-wrap').classList.toggle('hidden', val !== 'fixed');
+          };
+          document.getElementById('m-save').onclick = () => {
+            const name = document.getElementById('m-name').value.trim();
+            if (!name) return;
+            const updated = Object.assign({}, m, {
+              name,
+              calories: Number(document.getElementById('m-cal').value) || 0,
+              protein: Number(document.getElementById('m-pro').value) || 0,
+              timingType: document.getElementById('m-type').value,
+              offsetHours: Number(document.getElementById('m-offset').value) || 0,
+              fixedTime: document.getElementById('m-fixed').value || '16:00',
+              timingLabel: document.getElementById('m-tlabel').value.trim(),
+              giLabel: document.getElementById('m-gi').value.trim(),
+              benefit: document.getElementById('m-benefit').value.trim(),
+              notes: document.getElementById('m-notes').value.trim(),
+            });
+            if (isNew) {
+              state.meals.push(updated);
+            } else {
+              state.meals = state.meals.map((x) => (x.id === updated.id ? updated : x));
+            }
+            saveState();
+            root.innerHTML = '';
+            render();
+            notify('تم حفظ الوجبة بنجاح');
+          };
+        }
+
+        // 2) تبويب الحاسبة
+        function buildDonutHTML(pPct, cPct, fPct, calories) {
+          const r = 56;
+          const circ = 2 * Math.PI * r;
+          const pLen = (pPct / 100) * circ;
+          const cLen = (cPct / 100) * circ;
+          const fLen = (fPct / 100) * circ;
+          return `
+          <div class="flex flex-col items-center gap-4 sm:flex-row sm:justify-around">
+            <div class="relative flex h-40 w-40 items-center justify-center">
+              <svg viewBox="0 0 150 150" class="h-full w-full -rotate-90">
+                <circle cx="75" cy="75" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="18"/>
+                <circle cx="75" cy="75" r="${r}" fill="none" stroke="#2D6A4F" stroke-width="18" stroke-dasharray="${pLen} ${circ - pLen}" stroke-dashoffset="0"/>
+                <circle cx="75" cy="75" r="${r}" fill="none" stroke="#1B4965" stroke-width="18" stroke-dasharray="${cLen} ${circ - cLen}" stroke-dashoffset="${-pLen}"/>
+                <circle cx="75" cy="75" r="${r}" fill="none" stroke="#D97706" stroke-width="18" stroke-dasharray="${fLen} ${circ - fLen}" stroke-dashoffset="${-(pLen + cLen)}"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span class="text-xl font-extrabold text-[#1B4965]">${calories}</span>
+                <span class="text-[11px] font-medium text-slate-500">سعرة / يوم</span>
+              </div>
+            </div>
+            <div class="grid w-full max-w-[210px] gap-2 text-xs">
+              <div class="flex items-center justify-between rounded-xl bg-emerald-50/70 px-3 py-2"><span class="font-bold text-slate-700">البروتين</span><span class="font-bold text-[#2D6A4F]">${pPct}%</span></div>
+              <div class="flex items-center justify-between rounded-xl bg-sky-50/70 px-3 py-2"><span class="font-bold text-slate-700">الكربوهيدرات</span><span class="font-bold text-[#1B4965]">${cPct}%</span></div>
+              <div class="flex items-center justify-between rounded-xl bg-amber-50/70 px-3 py-2"><span class="font-bold text-slate-700">الدهون الصحية</span><span class="font-bold text-amber-700">${fPct}%</span></div>
+            </div>
+          </div>`;
+        }
+
+        function refreshCalcOutputs() {
+          const t = getTargets();
+          const bInfo = getBMIBadge(t.bmi);
+          const c = state.calculator;
+          document.getElementById('out-bmi').textContent = t.bmi;
+          const badge = document.getElementById('out-bmi-badge');
+          badge.textContent = bInfo.label;
+          badge.className = 'rounded-full px-2 py-0.5 text-[10px] font-bold ' + bInfo.cls;
+          document.getElementById('out-bmr').textContent = t.bmr;
+          document.getElementById('out-tdee').textContent = t.tdee;
+          document.getElementById('out-sug').textContent = t.suggestedCalories;
+          document.getElementById('out-pro-g').textContent = t.proteinGrams + ' جم / يوم';
+          document.getElementById('out-carb-g').textContent = t.carbsGrams + ' جم / يوم';
+          document.getElementById('out-fat-g').textContent = t.fatGrams + ' جم / يوم';
+          document.getElementById('out-pro-lbl').textContent = 'البروتين (' + c.proteinPct + '%)';
+          document.getElementById('out-carb-lbl').textContent = 'الكربوهيدرات (' + c.carbsPct + '%)';
+          document.getElementById('out-fat-lbl').textContent = 'الدهون الصحية (' + c.fatPct + '%)';
+          document.getElementById('out-donut').innerHTML = buildDonutHTML(c.proteinPct, c.carbsPct, c.fatPct, t.targetCalories);
+          if (!c.useCustomCalories) {
+            const customInput = document.getElementById('c-custom-cal');
+            if (customInput && document.activeElement !== customInput) {
+              customInput.value = t.targetCalories;
+            }
+          }
+        }
+
+        function renderCalculatorTab() {
+          const c = state.calculator;
+          const t = getTargets();
+          const bInfo = getBMIBadge(t.bmi);
+
+          const container = document.getElementById('app-content');
+          container.innerHTML = `
+          <div class="space-y-4">
+            <section class="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70">
+              <h2 class="mb-3 text-base font-bold text-[#1B4965]">حاسبة السعرات والبروتين (Mifflin-St Jeor)</h2>
+              <div class="mb-3 grid grid-cols-2 gap-2">
+                <button type="button" data-gender="female" class="rounded-2xl py-2.5 text-sm font-bold ${c.gender === 'female' ? 'bg-[#1B4965] text-white' : 'bg-slate-100 text-slate-600'}">أنثى</button>
+                <button type="button" data-gender="male" class="rounded-2xl py-2.5 text-sm font-bold ${c.gender === 'male' ? 'bg-[#1B4965] text-white' : 'bg-slate-100 text-slate-600'}">ذكر</button>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <label class="rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5">
+                  <span class="block text-[11px] text-slate-500">العمر</span>
+                  <input id="c-age" type="number" min="12" max="100" value="${c.age}" class="mt-0.5 w-full bg-transparent text-base font-bold outline-none" />
+                </label>
+                <label class="rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5">
+                  <span class="block text-[11px] text-slate-500">الوزن (كجم)</span>
+                  <input id="c-weight" type="number" step="0.1" min="30" max="300" value="${c.weight}" class="mt-0.5 w-full bg-transparent text-base font-bold outline-none" />
+                </label>
+                <label class="rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5">
+                  <span class="block text-[11px] text-slate-500">الطول (سم)</span>
+                  <input id="c-height" type="number" min="100" max="230" value="${c.height}" class="mt-0.5 w-full bg-transparent text-base font-bold outline-none" />
+                </label>
+              </div>
+              <label class="mt-3 block rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
+                <span class="mb-1 block text-xs text-slate-500">مستوى النشاط</span>
+                <select id="c-activity" class="w-full bg-transparent text-sm font-bold outline-none">
+                  ${ACTIVITY_LEVELS.map((l) => `<option value="${l.value}" ${c.activityFactor === l.value ? 'selected' : ''}>${esc(l.label)} (${l.value})</option>`).join('')}
+                </select>
+              </label>
+            </section>
+
+            <section class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-slate-200/70">
+                <div class="text-[11px] text-slate-500">مؤشر كتلة الجسم (BMI)</div>
+                <div class="mt-1 flex items-center justify-between">
+                  <span id="out-bmi" class="text-xl font-extrabold text-[#1B4965]">${t.bmi}</span>
+                  <span id="out-bmi-badge" class="rounded-full px-2 py-0.5 text-[10px] font-bold ${bInfo.cls}">${bInfo.label}</span>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-slate-200/70">
+                <div class="text-[11px] text-slate-500">الأيض الأساسي (BMR)</div>
+                <div class="mt-1 text-xl font-extrabold text-slate-800"><span id="out-bmr">${t.bmr}</span> <span class="text-xs font-medium text-slate-500">سعرة</span></div>
+              </div>
+              <div class="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-slate-200/70">
+                <div class="text-[11px] text-slate-500">احتياج الثبات (TDEE)</div>
+                <div class="mt-1 text-xl font-extrabold text-slate-800"><span id="out-tdee">${t.tdee}</span> <span class="text-xs font-medium text-slate-500">سعرة</span></div>
+              </div>
+              <div class="rounded-2xl bg-emerald-50/70 p-3.5 shadow-sm ring-1 ring-[#2D6A4F]/25">
+                <div class="text-[11px] font-medium text-[#2D6A4F]">المرجعي بعجز 500</div>
+                <div class="mt-1 text-xl font-extrabold text-[#2D6A4F]"><span id="out-sug">${t.suggestedCalories}</span> <span class="text-xs font-medium">سعرة</span></div>
+              </div>
+            </section>
+
+            <section class="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70">
+              <div class="mb-2 flex items-center justify-between">
+                <div>
+                  <h3 class="text-sm font-bold text-[#1B4965]">السعرات المستهدفة اليومية</h3>
+                  <p class="text-[11px] text-slate-500">تُحدّث تلقائياً في تبويب اليومي</p>
+                </div>
+                ${c.useCustomCalories ? `<button id="btn-reset-cal" type="button" class="rounded-xl bg-slate-100 px-2.5 py-1.5 text-[11px] font-bold text-[#1B4965]">استخدام المرجعي</button>` : ''}
+              </div>
+              <input id="c-custom-cal" type="number" min="800" max="5000" value="${t.targetCalories}" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-lg font-extrabold text-[#1B4965] outline-none" />
+            </section>
+
+            <section class="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70">
+              <h3 class="mb-3 text-sm font-bold text-[#1B4965]">توزيع العناصر الغذائية (100%)</h3>
+              <div class="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <button id="preset-balanced" type="button" class="rounded-2xl border p-2.5 text-xs font-bold ${c.proteinPct === 25 && c.carbsPct === 45 ? 'border-[#1B4965] bg-[#1B4965]/10 text-[#1B4965]' : 'border-slate-200 bg-slate-50 text-slate-600'}">متوازن (25% بروتين / 45% كارب / 30% دهون)</button>
+                <button id="preset-highpro" type="button" class="rounded-2xl border p-2.5 text-xs font-bold ${c.proteinPct === 30 && c.carbsPct === 35 ? 'border-[#2D6A4F] bg-emerald-50 text-[#2D6A4F]' : 'border-slate-200 bg-slate-50 text-slate-600'}">بروتين أعلى وكارب أقل (30% / 35% / 35%)</button>
+              </div>
+              <div class="mb-5 space-y-3">
+                <div>
+                  <div class="mb-1 flex justify-between text-xs font-bold">
+                    <span id="out-pro-lbl" class="text-[#2D6A4F]">البروتين (${c.proteinPct}%)</span>
+                    <span id="out-pro-g" class="text-slate-700">${t.proteinGrams} جم / يوم</span>
+                  </div>
+                  <input id="s-pro" type="range" min="10" max="60" value="${c.proteinPct}" class="w-full accent-[#2D6A4F]" />
+                </div>
+                <div>
+                  <div class="mb-1 flex justify-between text-xs font-bold">
+                    <span id="out-carb-lbl" class="text-[#1B4965]">الكربوهيدرات (${c.carbsPct}%)</span>
+                    <span id="out-carb-g" class="text-slate-700">${t.carbsGrams} جم / يوم</span>
+                  </div>
+                  <input id="s-carb" type="range" min="10" max="70" value="${c.carbsPct}" class="w-full accent-[#1B4965]" />
+                </div>
+                <div>
+                  <div class="mb-1 flex justify-between text-xs font-bold">
+                    <span id="out-fat-lbl" class="text-amber-700">الدهون الصحية (${c.fatPct}%)</span>
+                    <span id="out-fat-g" class="text-slate-700">${t.fatGrams} جم / يوم</span>
+                  </div>
+                  <input id="s-fat" type="range" min="15" max="60" value="${c.fatPct}" class="w-full accent-amber-600" />
+                </div>
+              </div>
+              <div id="out-donut">${buildDonutHTML(c.proteinPct, c.carbsPct, c.fatPct, t.targetCalories)}</div>
+            </section>
+
+            <div class="rounded-2xl border border-sky-200/70 bg-sky-50/70 p-3.5 text-xs leading-relaxed text-slate-600">
+              تعتمد هذه الحسابات على معادلات عامة للتتبع والتقدير الشخصي، ولا تُغني عن استشارة الطبيب أو أخصائي التغذية العلاجية لتحديد الخطة الأنسب لحالتك الصحية.
+            </div>
+          </div>`;
+
+          container.querySelectorAll('[data-gender]').forEach((b) => {
+            b.addEventListener('click', () => {
+              state.calculator.gender = b.getAttribute('data-gender');
+              saveState();
+              render();
+            });
+          });
+          document.getElementById('c-age').addEventListener('input', (e) => {
+            state.calculator.age = Number(e.target.value) || 18;
+            saveState();
+            refreshCalcOutputs();
+          });
+          document.getElementById('c-weight').addEventListener('input', (e) => {
+            state.calculator.weight = Number(e.target.value) || 40;
+            saveState();
+            refreshCalcOutputs();
+          });
+          document.getElementById('c-height').addEventListener('input', (e) => {
+            state.calculator.height = Number(e.target.value) || 140;
+            saveState();
+            refreshCalcOutputs();
+          });
+          document.getElementById('c-activity').addEventListener('change', (e) => {
+            state.calculator.activityFactor = Number(e.target.value) || 1.375;
+            saveState();
+            refreshCalcOutputs();
+          });
+          document.getElementById('c-custom-cal').addEventListener('input', (e) => {
+            state.calculator.useCustomCalories = true;
+            state.calculator.customCalories = Number(e.target.value) || 1200;
+            saveState();
+            refreshCalcOutputs();
+          });
+          const btnResetCal = document.getElementById('btn-reset-cal');
+          if (btnResetCal) {
+            btnResetCal.addEventListener('click', () => {
+              state.calculator.useCustomCalories = false;
+              saveState();
+              render();
+            });
+          }
+          document.getElementById('preset-balanced').addEventListener('click', () => {
+            state.calculator.proteinPct = 25;
+            state.calculator.carbsPct = 45;
+            state.calculator.fatPct = 30;
+            saveState();
+            render();
+          });
+          document.getElementById('preset-highpro').addEventListener('click', () => {
+            state.calculator.proteinPct = 30;
+            state.calculator.carbsPct = 35;
+            state.calculator.fatPct = 35;
+            saveState();
+            render();
+          });
+
+          function adjustMacro(key, rawVal) {
+            const val = Math.max(5, Math.min(80, Math.round(rawVal) || 5));
+            const rem = 100 - val;
+            const others = ['proteinPct', 'carbsPct', 'fatPct'].filter((k) => k !== key);
+            const k1 = others[0], k2 = others[1];
+            const oldSum = state.calculator[k1] + state.calculator[k2];
+            let v1 = oldSum > 0 ? Math.round(rem * (state.calculator[k1] / oldSum)) : Math.round(rem / 2);
+            v1 = Math.max(5, Math.min(rem - 5, v1));
+            state.calculator[key] = val;
+            state.calculator[k1] = v1;
+            state.calculator[k2] = rem - v1;
+            document.getElementById('s-pro').value = state.calculator.proteinPct;
+            document.getElementById('s-carb').value = state.calculator.carbsPct;
+            document.getElementById('s-fat').value = state.calculator.fatPct;
+            saveState();
+            refreshCalcOutputs();
+          }
+
+          document.getElementById('s-pro').addEventListener('input', (e) => adjustMacro('proteinPct', e.target.value));
+          document.getElementById('s-carb').addEventListener('input', (e) => adjustMacro('carbsPct', e.target.value));
+          document.getElementById('s-fat').addEventListener('input', (e) => adjustMacro('fatPct', e.target.value));
+        }
+
+        // 3) تبويب المطبوخات
+        function renderRecipesTab() {
+          const container = document.getElementById('app-content');
+          container.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between px-1">
+              <div>
+                <h2 class="text-base font-bold text-[#1B4965]">بنك المطبوخات البيتية الصحية</h2>
+                <p class="text-[11px] text-slate-500">وصفات قليلة الدهون وصديقة للسكر والهضم</p>
+              </div>
+              <button id="btn-add-rec" type="button" class="rounded-xl bg-[#2D6A4F] px-3 py-2 text-xs font-bold text-white shadow-sm">+ طبخة جديدة</button>
+            </div>
+            <div class="space-y-3">
+              ${state.recipes
+                .map(
+                  (r) => `
+                <article class="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70">
+                  <div class="mb-2 flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="text-sm font-bold text-slate-800">${esc(r.name)}</h3>
+                      <span class="mt-1 inline-block rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-[#2D6A4F]">${esc(r.giLabel)}</span>
+                    </div>
+                    <div class="flex gap-1">
+                      <button type="button" data-edit-rec="${esc(r.id)}" class="rounded-lg px-2 py-1 text-xs font-bold text-[#1B4965] hover:bg-slate-100">تعديل</button>
+                      <button type="button" data-del-rec="${esc(r.id)}" class="rounded-lg px-2 py-1 text-xs font-bold text-rose-600 hover:bg-rose-50">حذف</button>
+                    </div>
+                  </div>
+                  <div class="mb-3 flex gap-2 text-xs font-bold">
+                    <span class="rounded-xl bg-slate-100 px-3 py-1 text-slate-700">~ ${r.calories} سعرة</span>
+                    <span class="rounded-xl bg-sky-50 px-3 py-1 text-[#1B4965]">~ ${r.protein} جم بروتين</span>
+                  </div>
+                  <div class="space-y-2 text-xs text-slate-600">
+                    <div class="rounded-2xl bg-slate-50 p-3">
+                      <div class="mb-1 font-bold text-[#1B4965]">المكونات:</div>
+                      <ul class="list-inside list-disc space-y-0.5">${r.ingredients.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+                    </div>
+                    <div class="rounded-2xl bg-slate-50 p-3">
+                      <div class="mb-1 font-bold text-[#1B4965]">خطوات الطبخ الصحي:</div>
+                      <ol class="list-inside list-decimal space-y-1">${r.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+                    </div>
+                    ${r.digestionNote ? `<div class="rounded-2xl bg-emerald-50/70 p-2.5 text-[#2D6A4F]"><span class="font-bold">لراحة الهضم: </span>${esc(r.digestionNote)}</div>` : ''}
+                  </div>
+                  <button type="button" data-adopt-rec="${esc(r.id)}" class="mt-3 w-full rounded-2xl bg-[#1B4965] py-2.5 text-xs font-bold text-white shadow-sm active:scale-[0.99]">✓ اعتمادها كوجبة رئيسية اليوم</button>
+                </article>`
+                )
+                .join('')}
+            </div>
+          </div>`;
+
+          document.getElementById('btn-add-rec').onclick = () => openRecipeModal(null);
+          container.querySelectorAll('[data-edit-rec]').forEach((el) => {
+            el.onclick = () => {
+              const r = state.recipes.find((x) => x.id === el.getAttribute('data-edit-rec'));
+              if (r) openRecipeModal(r);
+            };
+          });
+          container.querySelectorAll('[data-del-rec]').forEach((el) => {
+            el.onclick = () => {
+              const id = el.getAttribute('data-del-rec');
+              state.recipes = state.recipes.filter((x) => x.id !== id);
+              saveState();
+              render();
+              notify('تم حذف الوصفة');
+            };
+          });
+          container.querySelectorAll('[data-adopt-rec]').forEach((el) => {
+            el.onclick = () => {
+              const r = state.recipes.find((x) => x.id === el.getAttribute('data-adopt-rec'));
+              if (!r) return;
+              const idx = state.meals.findIndex((m) => m.isMainMeal || m.id === 'main-meal');
+              if (idx !== -1) {
+                state.meals[idx].name = 'الوجبة الرئيسية: ' + r.name;
+                state.meals[idx].calories = r.calories;
+                state.meals[idx].protein = r.protein;
+                state.meals[idx].giLabel = r.giLabel;
+                if (r.digestionNote) state.meals[idx].benefit = r.digestionNote;
+              } else {
+                state.meals.push({
+                  id: 'main-meal',
+                  name: 'الوجبة الرئيسية: ' + r.name,
+                  timingLabel: 'بعد الاستيقاظ بـ 6 ساعات',
+                  timingType: 'wake',
+                  offsetHours: 6,
+                  calories: r.calories,
+                  protein: r.protein,
+                  giLabel: r.giLabel,
+                  benefit: r.digestionNote || '',
+                  notes: 'ابدأ بالخضار ثم البروتين ثم النشويات.',
+                  completed: false,
+                  isMainMeal: true,
+                });
+              }
+              saveState();
+              notify('تم اعتماد "' + r.name + '" كوجبة رئيسية اليوم');
+            };
+          });
+        }
+
+        function openRecipeModal(recipe) {
+          const isNew = !recipe;
+          const r = recipe || {
+            id: 'rec-' + Date.now(),
+            name: '',
+            ingredients: [],
+            steps: [],
+            calories: 550,
+            protein: 42,
+            giLabel: 'منخفض (GI: 30–40)',
+            digestionNote: '',
+          };
+          const root = document.getElementById('modal-root');
+          root.innerHTML = `
+          <div class="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 sm:items-center sm:p-4">
+            <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-5 shadow-xl sm:rounded-3xl">
+              <div class="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-base font-bold text-[#1B4965]">${isNew ? 'إضافة طبخة جديدة' : 'تعديل الطبخة'}</h3>
+                <button id="modal-close" type="button" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600">✕</button>
+              </div>
+              <div class="space-y-3 text-sm">
+                <div><label class="mb-1 block text-xs font-bold text-slate-600">اسم الطبخة</label><input id="r-name" type="text" value="${esc(r.name)}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" /></div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div><label class="mb-1 block text-xs font-bold text-slate-600">السعرات</label><input id="r-cal" type="number" value="${r.calories}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" /></div>
+                  <div><label class="mb-1 block text-xs font-bold text-slate-600">البروتين</label><input id="r-pro" type="number" value="${r.protein}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" /></div>
+                  <div><label class="mb-1 block text-xs font-bold text-slate-600">شارة GI</label><input id="r-gi" type="text" value="${esc(r.giLabel)}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" /></div>
+                </div>
+                <div><label class="mb-1 block text-xs font-bold text-slate-600">المكونات (كل مكون في سطر)</label><textarea id="r-ing" rows="3" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none">${esc(r.ingredients.join('\n'))}</textarea></div>
+                <div><label class="mb-1 block text-xs font-bold text-slate-600">الخطوات (كل خطوة في سطر)</label><textarea id="r-steps" rows="3" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none">${esc(r.steps.join('\n'))}</textarea></div>
+                <div><label class="mb-1 block text-xs font-bold text-slate-600">ملاحظة لراحة الهضم</label><input id="r-dig" type="text" value="${esc(r.digestionNote)}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" /></div>
+                <button id="r-save" type="button" class="w-full rounded-2xl bg-[#1B4965] py-3 font-bold text-white">حفظ الوصفة</button>
+              </div>
+            </div>
+          </div>`;
+          document.getElementById('modal-close').onclick = () => (root.innerHTML = '');
+          document.getElementById('r-save').onclick = () => {
+            const name = document.getElementById('r-name').value.trim();
+            if (!name) return;
+            const obj = {
+              id: r.id,
+              name,
+              calories: Number(document.getElementById('r-cal').value) || 0,
+              protein: Number(document.getElementById('r-pro').value) || 0,
+              giLabel: document.getElementById('r-gi').value.trim() || 'منخفض',
+              ingredients: document.getElementById('r-ing').value.split('\n').map((s) => s.trim()).filter(Boolean),
+              steps: document.getElementById('r-steps').value.split('\n').map((s) => s.trim()).filter(Boolean),
+              digestionNote: document.getElementById('r-dig').value.trim(),
+            };
+            if (isNew) state.recipes.unshift(obj);
+            else state.recipes = state.recipes.map((x) => (x.id === obj.id ? obj : x));
+            saveState();
+            root.innerHTML = '';
+            render();
+            notify('تم حفظ الوصفة');
+          };
+        }
+
+        // 4) تبويب القيم الغذائية
+        function refreshPortionCalc() {
+          const food = state.foods.find((f) => f.id === selectedFoodId) || state.foods[0];
+          if (!food) return;
+          const factor = (portionGrams || 0) / 100;
+          document.getElementById('p-cal').textContent = Math.round(food.calories * factor);
+          document.getElementById('p-pro').textContent = Math.round(food.protein * factor * 10) / 10 + ' جم';
+          document.getElementById('p-carb').textContent = Math.round(food.carbs * factor * 10) / 10 + ' جم';
+          document.getElementById('p-fat').textContent = Math.round(food.fat * factor * 10) / 10 + ' جم';
+          document.getElementById('p-gi').textContent = 'GI: ' + food.giBadge;
+          document.getElementById('btn-add-portion').textContent = '+ إضافة ليومي (' + portionGrams + ' جم ' + food.name + ')';
+        }
+
+        function renderFoodCardsList() {
+          const filtered = state.foods.filter((f) => {
+            const mCat = foodCategoryFilter === 'الكل' || f.category === foodCategoryFilter;
+            const mQ = !foodSearchQuery.trim() || f.name.toLowerCase().includes(foodSearchQuery.trim().toLowerCase());
+            return mCat && mQ;
+          });
+          document.getElementById('foods-count').textContent = filtered.length;
+          const listEl = document.getElementById('foods-list');
+          listEl.innerHTML = filtered
+            .map(
+              (f) => `
+            <div data-pick-food="${esc(f.id)}" class="cursor-pointer rounded-2xl bg-white p-3.5 shadow-sm ring-1 transition ${
+              selectedFoodId === f.id ? 'ring-2 ring-[#1B4965]' : 'ring-slate-200/70'
+            }">
+              <div class="mb-2 flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-800">${esc(f.name)}</h3>
+                  <span class="text-[11px] text-slate-500">${esc(f.category)}</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-[#2D6A4F]">GI: ${esc(f.giBadge)}</span>
+                  ${f.isCustom ? `<button type="button" data-del-food="${esc(f.id)}" class="rounded-lg px-1.5 py-0.5 text-xs font-bold text-rose-600 hover:bg-rose-50">حذف</button>` : ''}
+                </div>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5 text-center text-[11px] font-bold">
+                <div class="rounded-xl bg-slate-50 py-1.5 text-slate-700">${f.calories} سعرة</div>
+                <div class="rounded-xl bg-emerald-50/70 py-1.5 text-[#2D6A4F]">${f.protein} جم ب</div>
+                <div class="rounded-xl bg-sky-50/70 py-1.5 text-[#1B4965]">${f.carbs} جم ك</div>
+                <div class="rounded-xl bg-amber-50/70 py-1.5 text-amber-800">${f.fat} جم د</div>
+              </div>
+            </div>`
+            )
+            .join('');
+
+          listEl.querySelectorAll('[data-pick-food]').forEach((card) => {
+            card.onclick = () => {
+              selectedFoodId = card.getAttribute('data-pick-food');
+              document.getElementById('f-select').value = selectedFoodId;
+              refreshPortionCalc();
+              renderFoodCardsList();
+            };
+          });
+          listEl.querySelectorAll('[data-del-food]').forEach((btn) => {
+            btn.onclick = (e) => {
+              e.stopPropagation();
+              const id = btn.getAttribute('data-del-food');
+              state.foods = state.foods.filter((x) => x.id !== id);
+              saveState();
+              renderFoodCardsList();
+              notify('تم حذف الصنف');
+            };
+          });
+        }
+
+        function renderFoodsTab() {
+          const selFood = state.foods.find((f) => f.id === selectedFoodId) || state.foods[0];
+          const container = document.getElementById('app-content');
+          container.innerHTML = `
+          <div class="space-y-4">
+            <section class="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70">
+              <div class="mb-3 flex items-center justify-between">
+                <h2 class="text-base font-bold text-[#1B4965]">حاسبة الحصة السريعة</h2>
+                <span id="p-gi" class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-[#2D6A4F]">GI: ${esc(selFood ? selFood.giBadge : '')}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <label class="col-span-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5">
+                  <span class="mb-1 block text-[11px] text-slate-500">اختر الصنف</span>
+                  <select id="f-select" class="w-full bg-transparent text-xs font-bold outline-none">
+                    ${state.foods.map((f) => `<option value="${esc(f.id)}" ${f.id === selectedFoodId ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}
+                  </select>
+                </label>
+                <label class="rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5">
+                  <span class="mb-1 block text-[11px] text-slate-500">الوزن (جم)</span>
+                  <input id="f-grams" type="number" min="1" max="2000" value="${portionGrams}" class="w-full bg-transparent text-sm font-extrabold text-[#1B4965] outline-none" />
+                </label>
+              </div>
+              <div class="mt-3 grid grid-cols-4 gap-2 text-center">
+                <div class="rounded-2xl bg-slate-50 p-2"><div class="text-[10px] text-slate-500">السعرات</div><div id="p-cal" class="text-sm font-extrabold text-[#1B4965]">0</div></div>
+                <div class="rounded-2xl bg-emerald-50/70 p-2"><div class="text-[10px] text-slate-500">بروتين</div><div id="p-pro" class="text-sm font-extrabold text-[#2D6A4F]">0</div></div>
+                <div class="rounded-2xl bg-sky-50/70 p-2"><div class="text-[10px] text-slate-500">كارب</div><div id="p-carb" class="text-sm font-extrabold text-sky-800">0</div></div>
+                <div class="rounded-2xl bg-amber-50/70 p-2"><div class="text-[10px] text-slate-500">دهون</div><div id="p-fat" class="text-sm font-extrabold text-amber-800">0</div></div>
+              </div>
+              <button id="btn-add-portion" type="button" class="mt-3 w-full rounded-2xl bg-[#2D6A4F] py-2.5 text-xs font-bold text-white shadow-sm active:scale-[0.99]">+ إضافة ليومي</button>
+            </section>
+
+            <section class="space-y-3">
+              <div class="flex items-center justify-between px-1">
+                <h2 class="text-sm font-bold text-[#1B4965]">مرجع القيم لكل 100 جم (<span id="foods-count">${state.foods.length}</span> صنف)</h2>
+                <button id="btn-add-food" type="button" class="rounded-xl bg-[#1B4965] px-3 py-1.5 text-xs font-bold text-white">+ صنف مخصص</button>
+              </div>
+              <input id="f-search" type="text" placeholder="ابحث عن صنف غذائي..." value="${esc(foodSearchQuery)}" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#1B4965]" />
+              <div class="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
+                ${['الكل'].concat(FOOD_CATEGORIES).map((c) => `<button type="button" data-fcat="${esc(c)}" class="shrink-0 rounded-full px-3 py-1.5 text-xs font-bold ${foodCategoryFilter === c ? 'bg-[#1B4965] text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200'}">${esc(c)}</button>`).join('')}
+              </div>
+              <div id="foods-list" class="space-y-2.5"></div>
+            </section>
+          </div>`;
+
+          refreshPortionCalc();
+          renderFoodCardsList();
+
+          document.getElementById('f-select').onchange = (e) => {
+            selectedFoodId = e.target.value;
+            refreshPortionCalc();
+            renderFoodCardsList();
+          };
+          document.getElementById('f-grams').oninput = (e) => {
+            portionGrams = Number(e.target.value) || 0;
+            refreshPortionCalc();
+          };
+          document.getElementById('btn-add-portion').onclick = () => {
+            const f = state.foods.find((x) => x.id === selectedFoodId) || state.foods[0];
+            if (!f) return;
+            const g = portionGrams || 100;
+            const factor = g / 100;
+            state.meals.push({
+              id: 'meal-food-' + Date.now(),
+              name: f.name + ' (' + g + ' جم)',
+              timingLabel: 'إضافة من القيم الغذائية',
+              timingType: 'wake',
+              offsetHours: 4,
+              calories: Math.round(f.calories * factor),
+              protein: Math.round(f.protein * factor),
+              giLabel: 'GI: ' + f.giBadge,
+              benefit: 'حصة محسوبة (' + g + ' جم).',
+              notes: '',
+              completed: true,
+            });
+            saveState();
+            notify('تمت إضافة ' + g + ' جم ' + f.name + ' إلى يومك');
+          };
+          document.getElementById('f-search').oninput = (e) => {
+            foodSearchQuery = e.target.value;
+            renderFoodCardsList();
+          };
+          container.querySelectorAll('[data-fcat]').forEach((btn) => {
+            btn.onclick = () => {
+              foodCategoryFilter = btn.getAttribute('data-fcat');
+              renderFoodsTab();
+            };
+          });
+          document.getElementById('btn-add-food').onclick = openCustomFoodModal;
+        }
+
+        function openCustomFoodModal() {
+          const root = document.getElementById('modal-root');
+          root.innerHTML = `
+          <div class="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 sm:items-center sm:p-4">
+            <div class="w-full max-w-lg rounded-t-3xl bg-white p-5 shadow-xl sm:rounded-3xl">
+              <div class="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-base font-bold text-[#1B4965]">إضافة صنف غذائي (لكل 100 جم)</h3>
+                <button id="modal-close" type="button" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600">✕</button>
+              </div>
+              <div class="space-y-3 text-sm">
+                <div><label class="mb-1 block text-xs font-bold text-slate-600">اسم الصنف</label><input id="nf-name" type="text" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" /></div>
+                <div><label class="mb-1 block text-xs font-bold text-slate-600">المجموعة</label><select id="nf-cat" class="w-full rounded-xl border border-slate-200 bg-white p-2.5 outline-none">${FOOD_CATEGORIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div><label class="mb-1 block text-xs font-bold text-slate-600">السعرات</label><input id="nf-cal" type="number" value="100" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" /></div>
+                  <div><label class="mb-1 block text-xs font-bold text-slate-600">البروتين</label><input id="nf-pro" type="number" step="0.1" value="10" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" /></div>
+                  <div><label class="mb-1 block text-xs font-bold text-slate-600">الكارب</label><input id="nf-carb" type="number" step="0.1" value="5" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" /></div>
+                  <div><label class="mb-1 block text-xs font-bold text-slate-600">الدهون</label><input id="nf-fat" type="number" step="0.1" value="3" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" /></div>
+                </div>
+                <div><label class="mb-1 block text-xs font-bold text-slate-600">المؤشر الجلايسيمي (GI)</label><input id="nf-gi" type="number" value="20" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" /></div>
+                <button id="nf-save" type="button" class="w-full rounded-2xl bg-[#1B4965] py-3 font-bold text-white">حفظ الصنف</button>
+              </div>
+            </div>
+          </div>`;
+          document.getElementById('modal-close').onclick = () => (root.innerHTML = '');
+          document.getElementById('nf-save').onclick = () => {
+            const name = document.getElementById('nf-name').value.trim();
+            if (!name) return;
+            const gi = Math.max(0, Number(document.getElementById('nf-gi').value) || 0);
+            const giBadge = gi <= 55 ? gi + ' (منخفض)' : gi <= 69 ? gi + ' (متوسط)' : gi + ' (مرتفع)';
+            const item = {
+              id: 'food-custom-' + Date.now(),
+              name,
+              category: document.getElementById('nf-cat').value,
+              calories: Number(document.getElementById('nf-cal').value) || 0,
+              protein: Number(document.getElementById('nf-pro').value) || 0,
+              carbs: Number(document.getElementById('nf-carb').value) || 0,
+              fat: Number(document.getElementById('nf-fat').value) || 0,
+              gi,
+              giBadge,
+              isCustom: true,
+            };
+            state.foods.unshift(item);
+            selectedFoodId = item.id;
+            saveState();
+            root.innerHTML = '';
+            render();
+            notify('تمت إضافة الصنف الغذائي');
+          };
+        }
+
+        // 5) تبويب الوزن
+        function buildWeightChartHTML(logs) {
+          const valid = logs.filter((l) => l.weight !== null && l.weight > 0);
+          if (!valid.length) return '<div class="flex h-36 items-center justify-center text-xs text-slate-500">سجّل وزنك لعرض المنحنى</div>';
+          const ws = valid.map((l) => l.weight);
+          const minW = Math.floor(Math.min.apply(null, ws) - 2);
+          const maxW = Math.ceil(Math.max.apply(null, ws) + 2);
+          const range = Math.max(maxW - minW, 4);
+          const W = 340, H = 160, pL = 36, pR = 16, pT = 18, pB = 28;
+          const pw = W - pL - pR, ph = H - pT - pB;
+          const pts = valid.map((l) => ({
+            x: pL + (l.weekNumber / 12) * pw,
+            y: pT + ((maxW - l.weight) / range) * ph,
+            w: l.weight,
+          }));
+          const yTicks = [maxW, Math.round((maxW + minW) / 2), minW];
+          return `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full" dir="ltr">
+            ${yTicks
+              .map((tk) => {
+                const y = pT + ((maxW - tk) / range) * ph;
+                return `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3 3"/><text x="${pL - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="#64748B">${tk}</text>`;
+              })
+              .join('')}
+            ${[0, 3, 6, 9, 12]
+              .map((wk) => `<text x="${pL + (wk / 12) * pw}" y="${H - 8}" text-anchor="middle" font-size="9" fill="#64748B">أ${wk}</text>`)
+              .join('')}
+            ${pts.length > 1 ? `<polyline fill="none" stroke="#1B4965" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts.map((p) => p.x + ',' + p.y).join(' ')}"/>` : ''}
+            ${pts
+              .map((p) => `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#2D6A4F" stroke="#FFF" stroke-width="1.5"/><text x="${p.x}" y="${p.y - 8}" text-anchor="middle" font-size="9" font-weight="bold" fill="#1B4965">${p.w}</text>`)
+              .join('')}
+          </svg>`;
+        }
+
+        function renderWeightTab() {
+          const sorted = [...state.weightLogs].sort((a, b) => a.weekNumber - b.weekNumber);
+          const startW = sorted[0] && sorted[0].weight ? sorted[0].weight : 110;
+          const recorded = sorted.filter((l) => l.weight !== null && l.weight > 0);
+          const latestW = recorded.length ? recorded[recorded.length - 1].weight : startW;
+          const totalChg = Math.round((latestW - startW) * 10) / 10;
+          const latestBmi = calcBMI(latestW, state.calculator.height);
+          const sleepList = sorted.filter((l) => l.sleepHours !== null && l.sleepHours > 0);
+          const avgSleep = sleepList.length
+            ? Math.round((sleepList.reduce((s, l) => s + l.sleepHours, 0) / sleepList.length) * 10) / 10
+            : 0;
+
+          let prevW = null;
+          const rows = sorted.map((l) => {
+            let wkChg = null, totChg = null, bmi = null;
+            if (l.weight !== null && l.weight > 0) {
+              if (prevW !== null) wkChg = Math.round((l.weight - prevW) * 10) / 10;
+              totChg = Math.round((l.weight - startW) * 10) / 10;
+              bmi = calcBMI(l.weight, state.calculator.height);
+              prevW = l.weight;
+            }
+            return Object.assign({}, l, { wkChg, totChg, bmi });
+          });
+
+          const container = document.getElementById('app-content');
+          container.innerHTML = `
+          <div class="space-y-4">
+            <section class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              <div class="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200/70"><div class="text-[11px] text-slate-500">وزن البداية</div><div class="mt-0.5 text-lg font-extrabold text-slate-800">${startW} كجم</div></div>
+              <div class="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200/70"><div class="text-[11px] text-slate-500">أحدث وزن مسجل</div><div class="mt-0.5 text-lg font-extrabold text-[#1B4965]">${latestW} كجم</div></div>
+              <div class="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200/70"><div class="text-[11px] text-slate-500">إجمالي التغير</div><div class="mt-0.5 text-lg font-extrabold ${totalChg < 0 ? 'text-[#2D6A4F]' : totalChg > 0 ? 'text-rose-600' : 'text-slate-700'}">${totalChg > 0 ? '+' + totalChg : totalChg} كجم</div></div>
+              <div class="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200/70"><div class="text-[11px] text-slate-500">أحدث BMI</div><div class="mt-0.5 text-lg font-extrabold text-[#1B4965]">${latestBmi}</div></div>
+              <div class="col-span-2 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200/70"><div class="text-[11px] text-slate-500">متوسط ساعات النوم</div><div class="mt-0.5 text-lg font-extrabold text-[#2D6A4F]">${avgSleep > 0 ? avgSleep + ' ساعات / ليلة' : '—'}</div></div>
+            </section>
+
+            <section class="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70">
+              <h2 class="mb-2 text-sm font-bold text-[#1B4965]">منحنى تطور الوزن (12 أسبوعاً)</h2>
+              ${buildWeightChartHTML(sorted)}
+            </section>
+
+            <section class="space-y-2.5">
+              <div class="px-1">
+                <h2 class="text-base font-bold text-[#1B4965]">السجل الأسبوعي</h2>
+                <p class="text-[11px] text-slate-500">انقر على أي أسبوع لتسجيل أو تعديل القياسات</p>
+              </div>
+              ${rows
+                .map(
+                  (r) => `
+                <div data-edit-wk="${r.weekNumber}" class="cursor-pointer rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-slate-200/70 active:scale-[0.99]">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="rounded-xl bg-[#1B4965] px-2.5 py-1 text-xs font-bold text-white">${r.weekNumber === 0 ? 'البداية (0)' : 'أسبوع ' + r.weekNumber}</span>
+                      ${r.date ? `<span class="text-[11px] text-slate-500">${esc(r.date)}</span>` : ''}
+                    </div>
+                    <span class="text-sm font-extrabold ${r.weight !== null ? 'text-slate-800' : 'text-xs font-normal text-slate-400'}">${r.weight !== null ? r.weight + ' كجم' : 'انقر للتسجيل'}</span>
+                  </div>
+                  ${
+                    r.weight !== null
+                      ? `<div class="mt-2.5 flex flex-wrap gap-1.5 text-[11px] font-bold">
+                          ${r.wkChg !== null ? `<span class="rounded-lg px-2 py-0.5 ${r.wkChg < 0 ? 'bg-emerald-50 text-[#2D6A4F]' : r.wkChg > 0 ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-600'}">أسبوعي: ${r.wkChg > 0 ? '+' + r.wkChg : r.wkChg} كجم</span>` : ''}
+                          ${r.totChg !== null && r.weekNumber > 0 ? `<span class="rounded-lg px-2 py-0.5 ${r.totChg < 0 ? 'bg-emerald-50 text-[#2D6A4F]' : r.totChg > 0 ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-600'}">الإجمالي: ${r.totChg > 0 ? '+' + r.totChg : r.totChg} كجم</span>` : ''}
+                          ${r.bmi !== null ? `<span class="rounded-lg bg-sky-50 px-2 py-0.5 text-[#1B4965]">BMI: ${r.bmi}</span>` : ''}
+                          ${r.waist !== null ? `<span class="rounded-lg bg-slate-100 px-2 py-0.5 text-slate-700">الخصر: ${r.waist} سم</span>` : ''}
+                          ${r.sleepHours !== null ? `<span class="rounded-lg bg-indigo-50 px-2 py-0.5 text-indigo-700">نوم: ${r.sleepHours} س</span>` : ''}
+                          ${r.caffeineStop ? `<span class="rounded-lg bg-slate-100 px-2 py-0.5 text-slate-700">إيقاف الكافيين: ${esc(r.caffeineStop)}</span>` : ''}
+                          ${r.digestion ? `<span class="rounded-lg bg-amber-50 px-2 py-0.5 text-amber-800">الهضم: ${esc(r.digestion)}</span>` : ''}
+                        </div>`
+                      : ''
+                  }
+                  ${r.notes ? `<p class="mt-2 border-t border-slate-100 pt-1.5 text-xs text-slate-600">${esc(r.notes)}</p>` : ''}
+                </div>`
+                )
+                .join('')}
+            </section>
+          </div>`;
+
+          container.querySelectorAll('[data-edit-wk]').forEach((el) => {
+            el.onclick = () => {
+              const wk = Number(el.getAttribute('data-edit-wk'));
+              const item = state.weightLogs.find((x) => x.weekNumber === wk);
+              if (item) openWeekModal(item);
+            };
+          });
+        }
+
+        function openWeekModal(w) {
+          const root = document.getElementById('modal-root');
+          root.innerHTML = `
+          <div class="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 sm:items-center sm:p-4">
+            <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-5 shadow-xl sm:rounded-3xl">
+              <div class="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-base font-bold text-[#1B4965]">${w.weekNumber === 0 ? 'أسبوع البداية (0)' : 'تحديث الأسبوع ' + w.weekNumber}</h3>
+                <button id="modal-close" type="button" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600">✕</button>
+              </div>
+              <div class="space-y-3 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                  <div><label class="mb-1 block text-xs font-bold text-slate-600">التاريخ</label><input id="w-date" type="date" value="${esc(w.date)}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" /></div>
+                  <div><label class="mb-1 block text-xs font-bold text-slate-600">الوزن (كجم)</label><input id="w-weight" type="number" step="0.1" value="${w.weight ?? ''}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" /></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div><label class="mb-1 block text-xs font-bold text-slate-600">محيط الخصر (سم)</label><input id="w-waist" type="number" step="0.5" value="${w.waist ?? ''}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" /></div>
+                  <div><label class="mb-1 block text-xs font-bold text-slate-600">متوسط ساعات النوم</label><input id="w-sleep" type="number" step="0.5" value="${w.sleepHours ?? ''}" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none" /></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-slate-600">إيقاف الكافيين</label>
+                    <select id="w-caf" class="w-full rounded-xl border border-slate-200 bg-white p-2.5 outline-none">
+                      <option value="" ${w.caffeineStop === '' ? 'selected' : ''}>غير محدد</option>
+                      <option value="نعم" ${w.caffeineStop === 'نعم' ? 'selected' : ''}>نعم</option>
+                      <option value="أغلب الأيام" ${w.caffeineStop === 'أغلب الأيام' ? 'selected' : ''}>أغلب الأيام</option>
+                      <option value="لا" ${w.caffeineStop === 'لا' ? 'selected' : ''}>لا</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-slate-600">الهضم والانتفاخ</label>
+                    <select id="w-dig" class="w-full rounded-xl border border-slate-200 bg-white p-2.5 outline-none">
+                      <option value="" ${w.digestion === '' ? 'selected' : ''}>غير محدد</option>
+                      <option value="مريح" ${w.digestion === 'مريح' ? 'selected' : ''}>مريح</option>
+                      <option value="انتفاخ خفيف" ${w.digestion === 'انتفاخ خفيف' ? 'selected' : ''}>انتفاخ خفيف</option>
+                      <option value="انتفاخ شديد" ${w.digestion === 'انتفاخ شديد' ? 'selected' : ''}>انتفاخ شديد</option>
+                    </select>
+                  </div>
+                </div>
+                <div><label class="mb-1 block text-xs font-bold text-slate-600">ملاحظات الأسبوع</label><textarea id="w-notes" rows="2" class="w-full rounded-xl border border-slate-200 p-2.5 outline-none">${esc(w.notes)}</textarea></div>
+                <button id="w-save" type="button" class="w-full rounded-2xl bg-[#1B4965] py-3 font-bold text-white">حفظ بيانات الأسبوع</button>
+              </div>
+            </div>
+          </div>`;
+          document.getElementById('modal-close').onclick = () => (root.innerHTML = '');
+          document.getElementById('w-save').onclick = () => {
+            const wVal = document.getElementById('w-weight').value;
+            const waistVal = document.getElementById('w-waist').value;
+            const sleepVal = document.getElementById('w-sleep').value;
+            const updated = {
+              weekNumber: w.weekNumber,
+              date: document.getElementById('w-date').value,
+              weight: wVal === '' ? null : Number(wVal),
+              waist: waistVal === '' ? null : Number(waistVal),
+              sleepHours: sleepVal === '' ? null : Number(sleepVal),
+              caffeineStop: document.getElementById('w-caf').value,
+              digestion: document.getElementById('w-dig').value,
+              notes: document.getElementById('w-notes').value.trim(),
+            };
+            state.weightLogs = state.weightLogs.map((x) => (x.weekNumber === w.weekNumber ? updated : x));
+            saveState();
+            root.innerHTML = '';
+            render();
+            notify('تم تحديث بيانات الأسبوع');
+          };
+        }
+
+        // نافذة الإعدادات
+        function openSettingsModal() {
+          let confirmReset = false;
+          const root = document.getElementById('modal-root');
+          root.innerHTML = `
+          <div class="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 sm:items-center sm:p-4">
+            <div class="w-full max-w-lg rounded-t-3xl bg-white p-5 shadow-xl sm:rounded-3xl">
+              <div class="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <h2 class="text-lg font-bold text-[#1B4965]">الإعدادات والنسخ الاحتياطي</h2>
+                  <p class="text-xs text-slate-500">جميع بياناتك محفوظة محلياً داخل متصفحك</p>
+                </div>
+                <button id="modal-close" type="button" class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-600">✕</button>
+              </div>
+              <div class="space-y-3 text-right">
+                <button id="btn-export" type="button" class="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 p-4 active:scale-[0.99]">
+                  <div><div class="font-bold text-slate-800">تصدير نسخة احتياطية (JSON)</div><div class="text-xs text-slate-500">حفظ سجل بياناتك في ملف على جهازك</div></div>
+                  <span class="rounded-xl bg-[#1B4965]/10 px-3 py-1.5 text-xs font-bold text-[#1B4965]">تصدير</span>
+                </button>
+                <button id="btn-import" type="button" class="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 p-4 active:scale-[0.99]">
+                  <div><div class="font-bold text-slate-800">استيراد نسخة احتياطية (JSON)</div><div class="text-xs text-slate-500">استعادة بياناتك من ملف محفوظ مسبقاً</div></div>
+                  <span class="rounded-xl bg-[#2D6A4F]/10 px-3 py-1.5 text-xs font-bold text-[#2D6A4F]">استيراد</span>
+                </button>
+                <input id="file-import" type="file" accept=".json,application/json" class="hidden" />
+                <button id="btn-reset-all" type="button" class="flex w-full items-center justify-between rounded-2xl border border-rose-200 bg-rose-50/60 p-4 text-rose-700 active:scale-[0.99]">
+                  <div><div id="reset-title" class="font-bold">استعادة البيانات الافتراضية</div><div class="text-xs opacity-80">الرجوع للخطة والأوزان المبدئية</div></div>
+                  <span class="rounded-xl bg-rose-100 px-3 py-1.5 text-xs font-bold">استعادة</span>
+                </button>
+              </div>
+            </div>
+          </div>`;
+
+          document.getElementById('modal-close').onclick = () => (root.innerHTML = '');
+          document.getElementById('btn-export').onclick = () => {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'low-gi-backup-' + new Date().toISOString().split('T')[0] + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            notify('تم تصدير النسخة الاحتياطية بنجاح');
+          };
+          document.getElementById('btn-import').onclick = () => document.getElementById('file-import').click();
+          document.getElementById('file-import').onchange = async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            try {
+              const parsed = JSON.parse(await file.text());
+              state = mergeWithDefaults(parsed);
+              saveState();
+              root.innerHTML = '';
+              render();
+              notify('تم استيراد النسخة الاحتياطية بنجاح');
+            } catch (err) {
+              notify('تعذر قراءة الملف. تأكد أنه ملف JSON صحيح.');
+            }
+          };
+          document.getElementById('btn-reset-all').onclick = () => {
+            if (!confirmReset) {
+              confirmReset = true;
+              document.getElementById('reset-title').textContent = 'اضغط مرة أخرى للتأكيد النهائي';
+              return;
+            }
+            state = getDefaultState();
+            saveState();
+            root.innerHTML = '';
+            render();
+            notify('تمت استعادة البيانات الافتراضية');
+          };
+        }
+
+        function render() {
+          renderNav();
+          if (activeTab === 'daily') renderDailyTab();
+          else if (activeTab === 'calculator') renderCalculatorTab();
+          else if (activeTab === 'recipes') renderRecipesTab();
+          else if (activeTab === 'foods') renderFoodsTab();
+          else if (activeTab === 'weight') renderWeightTab();
+        }
+
+        document.getElementById('btn-open-settings').addEventListener('click', openSettingsModal);
+        render();
+      })();
+    </script>
+  </body>
+</html>
+```
